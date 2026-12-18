@@ -1,7 +1,7 @@
 name: Build DedShershClient 1.21.11 (1.0-serjant)
 
 on:
-  push:
+  push: 
     branches: [ main, master ]
   pull_request:
     branches: [ main, master ]
