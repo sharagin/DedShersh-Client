@@ -1,0 +1,43 @@
+name: Build DedShershClient 1.21.11 (1.0-serjant)
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Setup Gradle 8.12
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.12'
+
+      - name: Compile DedShershClient JAR
+        run: gradle build --no-daemon
+
+      - name: Publish JAR to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: 1.0-serjant-b${{ github.run_number }}
+          name: DedShershClient 1.21.11 (1.0-serjant #${{ github.run_number }})
+          files: |
+            build/libs/DedShershClient-*.jar
+            !build/libs/*-sources.jar
+            !build/libs/*-dev.jar
