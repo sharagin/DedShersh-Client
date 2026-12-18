@@ -36,7 +36,7 @@ public class DedShershClient implements ClientModInitializer {
                 "key.dedshershclient.clickgui",
                 InputUtil.Type.KEYSYM,
                 GLFW.GLFW_KEY_RIGHT_SHIFT,
-                "category.dedshershclient"
+                KeyBinding.Category.MISC
         ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
