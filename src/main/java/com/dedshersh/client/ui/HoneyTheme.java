@@ -3,10 +3,11 @@ package com.dedshersh.client.ui;
 import com.dedshersh.client.DedShershClient;
 import com.dedshersh.client.module.impl.HudModule;
 import net.minecraft.client.font.TextRenderer;
+import net.minecraft.client.gl.RenderPipelines;
 import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.render.RenderLayer;
 import net.minecraft.text.MutableText;
 import net.minecraft.text.Style;
+import net.minecraft.text.StyleSpriteSource;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 
@@ -36,7 +37,7 @@ public final class HoneyTheme {
     public static Text styled(String raw) {
         MutableText text = Text.literal(raw);
         if (useCustomFont()) {
-            text.setStyle(Style.EMPTY.withFont(DedShershClient.HONEY_FONT));
+            text.setStyle(Style.EMPTY.withFont(new StyleSpriteSource.Font(DedShershClient.HONEY_FONT)));
         }
         return text;
     }
@@ -69,7 +70,7 @@ public final class HoneyTheme {
     }
 
     public static void drawLogo(DrawContext ctx, Identifier texture, int x, int y, int size) {
-        ctx.drawTexture(RenderLayer::getGuiTextured, texture, x, y, 0.0f, 0.0f, size, size, size, size);
+        ctx.drawTexture(RenderPipelines.GUI_TEXTURED, texture, x, y, 0.0f, 0.0f, size, size, size, size);
     }
 
     public static int getAnimatedHoneyColor(int indexOffset) {
