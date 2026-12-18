@@ -6,6 +6,7 @@ import com.dedshersh.client.module.Module;
 import com.dedshersh.client.module.setting.BooleanSetting;
 import com.dedshersh.client.module.setting.NumberSetting;
 import com.dedshersh.client.module.setting.Setting;
+import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
@@ -71,29 +72,29 @@ public class ClickGuiScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+    public boolean mouseClicked(Click click, boolean doubled) {
         for (CategoryPanel panel : panels) {
-            if (panel.mouseClicked(mouseX, mouseY, button)) return true;
+            if (panel.mouseClicked(click.x(), click.y(), click.button())) return true;
         }
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(click, doubled);
     }
 
     @Override
-    public boolean mouseReleased(double mouseX, double mouseY, int button) {
+    public boolean mouseReleased(Click click) {
         for (CategoryPanel panel : panels) panel.dragging = false;
-        return super.mouseReleased(mouseX, mouseY, button);
+        return super.mouseReleased(click);
     }
 
     @Override
-    public boolean mouseDragged(double mouseX, double mouseY, int button, double deltaX, double deltaY) {
+    public boolean mouseDragged(Click click, double deltaX, double deltaY) {
         for (CategoryPanel panel : panels) {
             if (panel.dragging) {
-                panel.x = (int) (mouseX - panel.dragOffsetX);
-                panel.y = (int) (mouseY - panel.dragOffsetY);
+                panel.x = (int) (click.x() - panel.dragOffsetX);
+                panel.y = (int) (click.y() - panel.dragOffsetY);
                 return true;
             }
         }
-        return super.mouseDragged(mouseX, mouseY, button, deltaX, deltaY);
+        return super.mouseDragged(click, deltaX, deltaY);
     }
 
     @Override
