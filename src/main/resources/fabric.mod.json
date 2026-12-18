@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "dedshershclient",
+  "version": "1.0-serjant",
+  "name": "DedShershClient",
+  "description": "Transparent Honey-themed utility client for Minecraft 1.21.11 (1.0-serjant)",
+  "authors": [
+    "DedShersh"
+  ],
+  "license": "MIT",
+  "icon": "assets/dedshershclient/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.dedshersh.client.DedShershClient"
+    ]
+  },
+  "mixins": [
+    "dedshershclient.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
