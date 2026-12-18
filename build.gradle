@@ -14,11 +14,17 @@ repositories {
     mavenCentral()
 }
 
+def fabricApiMeta = new URI("https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/maven-metadata.xml").toURL().text
+def matchingFabricApi = (fabricApiMeta =~ /<version>([^<]+\+${java.util.regex.Pattern.quote(project.minecraft_version)})<\/version>/)
+        .collect { it[1] }
+def resolvedFabricApi = matchingFabricApi ? matchingFabricApi.last() : project.fabric_version
+logger.lifecycle("Resolved Fabric API for ${project.minecraft_version}: ${resolvedFabricApi}")
+
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
-    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${resolvedFabricApi}"
 }
 
 processResources {
