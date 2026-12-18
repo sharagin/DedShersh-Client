@@ -25,16 +25,16 @@ public class AutoEatModule extends Module {
             int foodSlot = findFoodSlot(client);
             if (foodSlot != -1) {
                 if (!eating) {
-                    previousSlot = client.player.getInventory().selectedSlot;
+                    previousSlot = client.player.getInventory().getSelectedSlot();
                     eating = true;
                 }
-                client.player.getInventory().selectedSlot = foodSlot;
+                client.player.getInventory().setSelectedSlot(foodSlot);
                 client.options.useKey.setPressed(true);
             }
         } else if (eating) {
             client.options.useKey.setPressed(false);
             if (previousSlot != -1) {
-                client.player.getInventory().selectedSlot = previousSlot;
+                client.player.getInventory().setSelectedSlot(previousSlot);
             }
             eating = false;
         }
