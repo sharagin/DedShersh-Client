@@ -1,6 +1,7 @@
 package com.dedshersh.client.ui;
 
 import com.dedshersh.client.DedShershClient;
+import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.screen.multiplayer.MultiplayerScreen;
@@ -94,16 +95,16 @@ public class HoneyTitleScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (button == 0) {
+    public boolean mouseClicked(Click click, boolean doubled) {
+        if (click.button() == 0) {
             for (HoneyButton btn : buttons) {
-                if (btn.isHovered(mouseX, mouseY)) {
+                if (btn.isHovered(click.x(), click.y())) {
                     btn.action.run();
                     return true;
                 }
             }
         }
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(click, doubled);
     }
 
     @Override
